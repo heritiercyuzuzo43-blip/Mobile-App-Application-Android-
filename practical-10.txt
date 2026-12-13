@@ -1,0 +1,36 @@
+// Practical 10: Demonstrate the use of ToggleButton in Java Swing
+
+import javax.swing.*;
+import java.awt.*;
+
+public class Practical10 {
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("ToggleButton Example");
+        frame.setSize(350, 200);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLocationRelativeTo(null);
+
+        JLabel label = new JLabel("Toggle button is OFF", SwingConstants.CENTER);
+        JToggleButton toggleButton = new JToggleButton("OFF");
+
+        toggleButton.addActionListener(e -> {
+            if (toggleButton.isSelected()) {
+                toggleButton.setText("ON");
+                label.setText("Toggle button is ON");
+            } else {
+                toggleButton.setText("OFF");
+                label.setText("Toggle button is OFF");
+            }
+        });
+
+        frame.setLayout(new BorderLayout(10, 10));
+        frame.add(label, BorderLayout.CENTER);
+        frame.add(toggleButton, BorderLayout.SOUTH);
+
+        frame.setVisible(true);
+    }
+}
+
+// To run:
+// javac Practical10.java
+// java Practical10

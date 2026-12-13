@@ -1,0 +1,56 @@
+// Practical 11: Demonstrate the use of ImageButton in Java Swing
+// In Swing, a JButton with an Icon is used as an ImageButton.
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.geom.Ellipse2D;
+
+public class Practical11 {
+    // This class draws a simple image icon, so no external image file is needed.
+    static class StarIcon implements Icon {
+        public int getIconWidth() {
+            return 50;
+        }
+
+        public int getIconHeight() {
+            return 50;
+        }
+
+        public void paintIcon(Component c, Graphics g, int x, int y) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setColor(Color.ORANGE);
+            g2.fill(new Ellipse2D.Double(x + 5, y + 5, 40, 40));
+            g2.setColor(Color.WHITE);
+            g2.setFont(new Font("Arial", Font.BOLD, 25));
+            g2.drawString("*", x + 17, y + 34);
+            g2.dispose();
+        }
+    }
+
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("ImageButton Example");
+        frame.setSize(350, 200);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLocationRelativeTo(null);
+
+        JLabel label = new JLabel("Click the image button", SwingConstants.CENTER);
+
+        JButton imageButton = new JButton("Click Me", new StarIcon());
+        imageButton.setHorizontalTextPosition(SwingConstants.CENTER);
+        imageButton.setVerticalTextPosition(SwingConstants.BOTTOM);
+
+        imageButton.addActionListener(e ->
+            label.setText("Image button clicked!")
+        );
+
+        frame.setLayout(new BorderLayout(10, 10));
+        frame.add(label, BorderLayout.CENTER);
+        frame.add(imageButton, BorderLayout.SOUTH);
+
+        frame.setVisible(true);
+    }
+}
+
+// To run:
+// javac Practical11.java
+// java Practical11
